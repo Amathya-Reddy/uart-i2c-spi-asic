@@ -18,13 +18,17 @@ module tb ();
   reg rst_n;
   reg ena;
   reg [7:0] ui_in;
-  reg [7:0] uio_in;
+  reg [7:0] external_uio;
+  wire [7:0] uio_in;
   wire [7:0] uo_out;
   wire [7:0] uio_out;
   wire [7:0] uio_oe;
+  // Resolve the external pin drivers and the DUT's output enables.
+  // Pull-ups for open-drain I2C are represented by external_uio[7:6]=1.
+  assign uio_in = (external_uio & ~uio_oe) | (uio_out & uio_oe);
 
-  // Replace tt_um_example with your module name:
-  tt_um_example user_project (
+  // Replace tt_um_amathya_reddy_serial_bridge with your module name:
+  tt_um_amathya_reddy_serial_bridge user_project (
       .ui_in  (ui_in),    // Dedicated inputs
       .uo_out (uo_out),   // Dedicated outputs
       .uio_in (uio_in),   // IOs: Input path
